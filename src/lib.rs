@@ -12,6 +12,11 @@
 //! # }
 //! ```
 
+// `Error::Api` carries `ApiError` by value and the struct tops clippy's 128-byte
+// threshold. Boxing the variant would break the published 1.0 API surface, and
+// the Err path is cold — the by-value trade-off is deliberate.
+#![allow(clippy::result_large_err)]
+
 mod error;
 mod http;
 mod pagination;
