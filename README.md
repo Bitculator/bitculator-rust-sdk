@@ -1,5 +1,8 @@
 # Bitculator Data API — Rust SDK
 
+[bitculator.com](https://bitculator.com) · [API documentation](https://bitculator.com/en/documentation/api/v1) · [Get an API key](https://bitculator.com/user/developer/api)
+[crates.io — `bitculator`](https://crates.io/crates/bitculator) · [docs.rs](https://docs.rs/bitculator) · [GitHub](https://github.com/Bitculator/bitculator-rust-sdk)
+
 The official Rust SDK for the [Bitculator Data API](https://bitculator.com).
 Blocking `reqwest` + `serde`, generic typed responses, Rust 2021.
 
