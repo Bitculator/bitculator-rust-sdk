@@ -1,6 +1,6 @@
 [package]
 name = "bitculator"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2021"
 description = "Official Rust SDK for the Bitculator Data API"
 license = "MIT"
@@ -8,9 +8,16 @@ keywords = ["bitculator", "crypto", "cryptocurrency", "market-data", "api"]
 categories = ["api-bindings"]
 documentation = "https://bitculator.com/en/documentation/api/v1"
 repository = "https://github.com/bitculator/bitculator-rust-sdk"
-rust-version = "1.70"
+rust-version = "1.88"
 
 [dependencies]
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+[features]
+default = ["gzip"]
+# Every request sends Accept-Encoding: gzip and responses are decompressed transparently. Cargo
+# unifies features, so this also turns on decompression for every other reqwest client in the
+# build; depend with `default-features = false` to opt out.
+gzip = ["reqwest/gzip"]

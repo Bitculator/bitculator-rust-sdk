@@ -55,7 +55,8 @@ impl Sentiment {
         self.http.post_value(&format!("/api/v1/coins/{}/votes", enc(slug)), Some(json!({ "vote": vote })))
     }
 
-    /// Fear & Greed index. Params: coin.
+    /// Fear & Greed index. Params: coin. Each reading carries `index` (0-100, as shown
+    /// on Bitculator; use it for display) and the raw `score` (-100..+100).
     pub fn fear_greed<T: DeserializeOwned>(&self, params: Params) -> Result<T, Error> {
         self.http.get("/api/v1/sentiment/fear-greed", &params)
     }

@@ -92,6 +92,8 @@ impl Calculators {
 
     /// Compound interest calculator. Params: principal, rate, duration,
     /// duration_unit, compound_frequency, contribution, contribution_frequency.
+    /// `rate` is the annual nominal rate in %; each compounding period earns
+    /// `rate` divided by the periods per year.
     pub fn compound_interest<T: DeserializeOwned>(&self, params: Params) -> Result<T, Error> {
         self.http.get("/api/v1/calculators/compound-interest", &params)
     }
